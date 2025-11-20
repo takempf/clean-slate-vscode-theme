@@ -1,0 +1,35 @@
+{
+  "name": "clean-slate-vscode-theme",
+  "displayName": "Clean Slate",
+  "version": "0.0.1",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "contributes": {
+    "themes": [
+      {
+        "label": "Clean Slate",
+        "uiTheme": "vs-dark",
+        "path": "./themes/clean-slate-color-theme.json"
+      }
+    ]
+  },
+  "description": "A minimal, cool-gray theme designed to eliminate visual noise for a clean working environment.",
+  "license": "ISC",
+  "categories": [
+    "Themes"
+  ],
+  "keywords": [
+    "dark",
+    "minimal",
+    "gray",
+    "tech",
+    "simple"
+  ],
+  "author": "Timothy Kempf <tim@kempf.dev>",
+  "icon": "icon.png",
+  "galleryBanner": {
+    "color": "#2B2A33",
+    "theme": "dark"
+  }
+}
