@@ -1,0 +1,220 @@
+/*
+ * todo.css
+ * A stylesheet for a fictional todo list application.
+ * Designed to test CSS syntax highlighting for variables, selectors, and animations.
+ */
+
+/* Define global CSS variables (custom properties) */
+:root {
+  --primary-color: #3498db;
+  --secondary-color: #2c3e50;
+  --accent-color: #e74c3c;
+  --bg-color: #ecf0f1;
+  --text-color: #34495e;
+  --sidebar-width: 250px;
+  --item-border-radius: 4px;
+  --box-shadow-soft: 0 2px 5px rgba(0, 0, 0, 0.1);
+  --font-stack: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica,
+    Arial, sans-serif;
+}
+
+/* Global reset and base styles */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-stack);
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  line-height: 1.6;
+  display: flex;
+  height: 100vh;
+}
+
+/* --- App Layout --- */
+
+/* Main application container */
+.app-container {
+  display: flex;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  background: #fff;
+  box-shadow: var(--box-shadow-soft);
+}
+
+/* Sidebar navigation */
+.sidebar {
+  width: var(--sidebar-width);
+  background-color: var(--secondary-color);
+  color: #ecf0f1;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+}
+
+.sidebar .brand {
+  font-size: 1.5rem;
+  font-weight: bold;
+  margin-bottom: 2rem;
+  letter-spacing: 1px;
+}
+
+.menu-list {
+  list-style: none;
+}
+
+/* Complex selector for menu items */
+.menu-list li a {
+  display: block;
+  padding: 10px 15px;
+  color: inherit;
+  text-decoration: none;
+  border-radius: var(--item-border-radius);
+  transition: background-color 0.3s ease, padding-left 0.3s ease;
+}
+
+/* Pseudo-class highlighting */
+.menu-list li a:hover,
+.menu-list li a:focus {
+  background-color: rgba(255, 255, 255, 0.1);
+  padding-left: 20px;
+}
+
+.menu-list li.active a {
+  background-color: var(--primary-color);
+}
+
+/* Main content area */
+.main-content {
+  flex: 1;
+  padding: 30px;
+  overflow-y: auto;
+}
+
+/* --- Todo List Styles --- */
+
+.todo-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  border-bottom: 2px solid #eee;
+  padding-bottom: 15px;
+}
+
+.btn {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: transform 0.1s ease-in-out;
+}
+
+.btn:active {
+  transform: scale(0.98);
+}
+
+.btn-primary {
+  background-color: var(--primary-color);
+  color: white;
+}
+
+/* List of tasks */
+.task-list {
+  list-style-type: none;
+}
+
+.task-item {
+  background: #fff;
+  border: 1px solid #eee;
+  padding: 15px;
+  margin-bottom: 10px;
+  border-radius: var(--item-border-radius);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  /* Animation for new items */
+  animation: slideIn 0.4s ease-out forwards;
+}
+
+/* Target the checkbox directly inside a task item */
+.task-item input[type="checkbox"] {
+  margin-right: 15px;
+  transform: scale(1.2);
+}
+
+.task-content {
+  flex-grow: 1;
+}
+
+/* Styles for completed tasks using a generic sibling combinator */
+.task-item.completed .task-content {
+  text-decoration: line-through;
+  color: #95a5a6;
+  opacity: 0.7;
+}
+
+/* Use a pseudo-element for tags */
+.task-tag::before {
+  content: "#";
+  color: var(--accent-color);
+  margin-right: 2px;
+}
+
+.task-tag {
+  display: inline-block;
+  background: #f0f0f0;
+  padding: 2px 8px;
+  border-radius: 12px;
+  font-size: 0.8rem;
+  margin-left: 5px;
+}
+
+/* --- Keyframe Animations --- */
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* --- Media Queries for Responsiveness --- */
+
+@media only screen and (max-width: 768px) {
+  .app-container {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    width: 100%;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 20px;
+  }
+
+  .sidebar .brand {
+    margin-bottom: 0;
+  }
+
+  .menu-list {
+    display: flex;
+  }
+
+  .menu-list li a {
+    padding: 5px 10px;
+    margin-left: 5px;
+  }
+}

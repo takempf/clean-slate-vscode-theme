@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="A simple HTML demo for a todo list app."
+    />
+    <title>My Todo App Demo</title>
+
+    <style>
+      :root {
+        --primary-color: #007bff;
+        --bg-light: #f8f9fa;
+      }
+
+      body {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+          Helvetica, Arial, sans-serif;
+        background-color: var(--bg-light);
+        color: #333;
+        line-height: 1.6;
+        margin: 0;
+        padding: 20px;
+      }
+
+      .container {
+        max-width: 600px;
+        margin: 2rem auto;
+        background: #fff;
+        padding: 2rem;
+        border-radius: 8px;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      }
+
+      h1.app-title {
+        text-align: center;
+        color: var(--primary-color);
+      }
+
+      /* Complex selector test */
+      ul.todo-list > li:nth-child(odd) {
+        background-color: #f9f9f9;
+      }
+
+      .todo-item.completed span {
+        text-decoration: line-through;
+        color: #888;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container" role="main">
+      <header>
+        <h1 class="app-title" data-testid="header-title">My Tasks</h1>
+      </header>
+
+      <section class="input-area">
+        <label for="new-task">Add a new task:</label>
+        <div class="input-group">
+          <input
+            type="text"
+            id="new-task"
+            placeholder="What needs to be done?"
+            aria-label="New task input"
+          />
+          <button id="add-btn" class="btn btn-primary" onclick="addTask()">
+            Add
+          </button>
+        </div>
+      </section>
+
+      <main>
+        <h2>Active Tasks</h2>
+        <ul class="todo-list" id="todo-list">
+          <li class="todo-item">
+            <input type="checkbox" id="task-1" checked />
+            <label for="task-1">
+              <span>Create HTML demo file</span>
+            </label>
+            <span class="badge">HTML</span>
+          </li>
+          <li class="todo-item">
+            <input type="checkbox" id="task-2" />
+            <label for="task-2">
+              <span>Check attribute highlighting</span>
+            </label>
+          </li>
+          <li class="todo-item completed">
+            <input type="checkbox" id="task-3" checked disabled />
+            <label for="task-3">
+              <span>Setup VS Code environment</span>
+            </label>
+          </li>
+        </ul>
+      </main>
+
+      <footer>
+        <p>
+          <small
+            >&copy; 2023 Todo App Demo. <a href="#top">Back to top</a>.</small
+          >
+        </p>
+      </footer>
+    </div>
+
+    <script>
+      // Simple script to demonstrate JS highlighting within HTML
+      console.log("Todo app loaded successfully.");
+
+      const addButton = document.getElementById("add-btn");
+      const inputField = document.getElementById("new-task");
+      const list = document.getElementById("todo-list");
+
+      function addTask() {
+        const value = inputField.value;
+        if (!value.trim()) {
+          alert("Please enter a task!");
+          return;
+        }
+
+        // Template literal with HTML string
+        const newItemHTML = `
+                <li class="todo-item" style="animation: slideIn 0.3s ease;">
+                    <input type="checkbox">
+                    <label><span>${value}</span></label>
+                </li>
+            `;
+
+        // Insert new item at the beginning of the list
+        list.insertAdjacentHTML("afterbegin", newItemHTML);
+        inputField.value = "";
+        console.log(`Added new task: "${value}"`);
+      }
+
+      // Event listener demonstration
+      inputField.addEventListener("keypress", function (e) {
+        if (e.key === "Enter") {
+          addTask();
+        }
+      });
+    </script>
+  </body>
+</html>
