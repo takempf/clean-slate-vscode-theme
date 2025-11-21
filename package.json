@@ -31,5 +31,10 @@
   "galleryBanner": {
     "color": "#2B2A33",
     "theme": "dark"
-  }
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/takempf/clean-slate-vscode-theme"
+  },
+  "publisher": "takempf"
 }
